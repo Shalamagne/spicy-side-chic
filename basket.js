@@ -153,6 +153,19 @@
   ].join(''));
 
   const fab = document.getElementById('ssc-basket-fab');
+  const footer = document.getElementById('site-footer');
+  const mobileViewport = window.matchMedia('(max-width:760px)');
+  let footerInView = false;
+  const syncFooterBasket = () => {
+    fab.classList.toggle('is-footer-hidden', mobileViewport.matches && footerInView);
+  };
+  if (footer && 'IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      footerInView = entries[0].isIntersecting;
+      syncFooterBasket();
+    }).observe(footer);
+    mobileViewport.addEventListener('change', syncFooterBasket);
+  }
   const fabCount = document.getElementById('ssc-fab-count');
   const basketDialog = document.getElementById('ssc-basket-dialog');
   const basketLines = document.getElementById('ssc-basket-lines');

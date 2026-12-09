@@ -2025,7 +2025,7 @@ html.scroll-text-motion .scroll-fade.is-visible{opacity:1!important}
 
 /* Hide the mobile header on downward scroll; reveal it on upward scroll. */
 @media(max-width:760px){
-  #site-header{transition:transform .24s ease;will-change:transform}
+  #site-header{transition:transform .24s ease}
   #site-header.mobile-header-hidden{transform:translateY(-100%)}
   body[data-page="menu"] #site-header.mobile-header-hidden + main .menu-nav-wrap{top:0}
 }
@@ -2255,4 +2255,47 @@ body[data-page="contact"] .contact-event-title-row .contact-event-art img{
     object-fit:contain;
     margin:-8px 0 14px;
   }
+}
+
+/* Draw decorative asterisks consistently, without platform emoji glyphs. */
+.asterisk{display:inline-block;flex:none;width:1em;height:1em;vertical-align:-.12em;overflow:visible}
+.category-mobile-break{display:none}
+
+/* Mobile layout and navigation must fit the viewport at normal zoom. */
+@media(max-width:760px){
+  html{overflow-x:clip}
+  body{width:100%;min-width:0}
+  .shell{width:min(calc(100% - 36px),600px);min-width:0}
+  #favourites .section-heading-row .favourites-title{font-size:clamp(1.6rem,8.5vw,3.5rem);max-width:100%;min-width:0}
+  #favourites .favourites-title span{padding-left:0}
+  #site-header{will-change:auto}
+  body.menu-open #site-header{transform:none!important;transition:none}
+  #site-header .main-nav.is-open,
+  #site-header.is-scrolled .main-nav.is-open{
+    position:fixed;inset:0;width:100%;height:100dvh;max-height:100dvh;
+    overflow-y:auto;overscroll-behavior:contain;
+  }
+  #site-header .main-nav a{opacity:1!important}
+  #site-header .menu-toggle span{flex:none}
+  #site-header.mobile-header-hidden{pointer-events:none;visibility:hidden}
+  body[data-page="menu"] .menu-nav-wrap{top:0!important}
+  body[data-page="menu"] #menu-nav a[data-category]{white-space:normal}
+  body[data-page="menu"] #menu-nav a[data-category="check-check"]{flex-direction:column;gap:0}
+  body[data-page="menu"] #menu-nav .category-check-label{white-space:nowrap}
+  body[data-page="menu"] #menu-nav .category-mobile-break{display:initial}
+  .site-footer{width:100%;padding:32px 0 24px!important}
+  .site-footer>.shell{width:calc(100% - 36px);max-width:600px}
+  .site-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 18px!important}
+  .site-footer .footer-grid>.footer-column:nth-child(4){grid-column:1/-1!important;text-align:left!important}
+  .site-footer .footer-column h3{font-size:.75rem;padding:6px 8px;letter-spacing:.04em}
+  .site-footer .footer-column a,.site-footer .footer-column p{font-size:.85rem;line-height:1.5}
+  .site-footer .footer-bottom{font-size:.7rem;flex-wrap:wrap;gap:12px}
+  .ssc-basket-fab.is-footer-hidden{opacity:0;visibility:hidden;pointer-events:none}
+}
+@media(max-width:360px){
+  body[data-page="home"] .hero-title>.red{font-size:10vw}
+  body[data-page="home"] .hero-title>em:first-of-type{font-size:14.9vw}
+  body[data-page="home"] .hero-title>em.ghana-green{font-size:11.6vw}
+  body[data-page="story"] #story-manchester-title{font-size:10.5vw}
+  body[data-page="contact"] .contact-event-title-row h2{font-size:9vw}
 }

@@ -57,8 +57,16 @@ function mountShell() {
   document.querySelector('#site-footer').innerHTML = `<footer class="site-footer"><div class="shell"><div class="footer-grid"><div class="footer-brand"><a href="./index.html" aria-label="Spicy Side Chic home"><img src="${WORDMARK}" width="1312" height="790" loading="lazy" alt="Spicy Side Chic"></a><p>Ghanaian-inspired Afro-fusion street food with a little extra attitude.</p></div><div class="footer-column"><h3>Explore</h3><a href="./index.html">Home</a><a href="./menu.html">Menu</a><a href="./story.html">Our Story</a><a href="./contact.html">Contact</a></div><div class="footer-column"><h3>Find us</h3><p>Manchester, UK</p><a class="instagram-link" href="${INSTAGRAM}" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="1.25" fill="currentColor"/></svg><span>@spicysidechic</span></a><div id="extra-contact-links"></div></div><div class="footer-column"><h3>Good to know</h3><p>Collection & delivery</p><p><span id="footer-days">Friday–Sunday</span></p><p><span id="footer-hours">1 PM – 9 PM</span></p></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Spicy Side Chic</span><a class="sitehoney-credit" href="https://sitehoney.co.uk/" target="_blank" rel="noopener noreferrer">Made with <span class="sitehoney-heart" aria-label="love">❤️</span> by <strong>Site Honey</strong></a></div></div></footer>`;
   const toggle = document.querySelector('#menu-toggle');
   const nav = document.querySelector('#main-nav');
-  toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close menu':'Open menu');nav.classList.toggle('is-open',open);document.body.classList.toggle('menu-open',open)});
-  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{toggle.setAttribute('aria-expanded','false');nav.classList.remove('is-open');document.body.classList.remove('menu-open')}));
+  const setMenuOpen=open=>{
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
+    nav.classList.toggle('is-open',open);
+    document.body.classList.toggle('menu-open',open);
+    // A transformed header makes the fixed navigation relative to the header.
+    if(open)document.querySelector('#site-header').classList.remove('mobile-header-hidden');
+  };
+  toggle.addEventListener('click',()=>setMenuOpen(toggle.getAttribute('aria-expanded')!=='true'));
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenuOpen(false)));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){toggle.click();toggle.focus()}});
 }
 
@@ -82,7 +90,7 @@ function renderHome(menu) {
 }
 
 function renderMenu(menu) {
-  document.querySelector('#menu-nav').innerHTML=menu.categories.map(c=>`<a href="#${c.id}" data-category="${c.id}">${c.name}</a>`).join('');
+  document.querySelector('#menu-nav').innerHTML=menu.categories.map(c=>`<a href="#${c.id}" data-category="${c.id}">${c.id==='check-check'?'<span class="category-check-label">Check Check<br class="category-mobile-break"> Combos</span>':c.name}</a>`).join('');
   document.querySelector('#full-menu').innerHTML=menu.categories.map(c=>`<section class="menu-category" id="${c.id}" aria-labelledby="heading-${c.id}"><div class="category-heading"><h2 class="display" id="heading-${c.id}">${c.name}</h2><p>${c.intro}</p></div><div class="dish-list">${c.items.map(i=>`<article class="dish" id="${i.id}"><div><h3>${i.name}</h3><p>${i.description}</p></div><div class="dish-actions"><strong class="dish-price">£${i.price}</strong><div class="ssc-menu-controls" data-order-controls="${i.id}"></div></div></article>`).join('')}</div></section>`).join('');
 
 
@@ -98,7 +106,7 @@ function renderMenu(menu) {
     if(!target)return;
     const header=document.querySelector('#site-header');
     const nav=document.querySelector('.menu-nav-wrap');
-    const headerHeight=header?.getBoundingClientRect().height||0;
+    const headerHeight=window.matchMedia('(max-width:760px)').matches?0:header?.getBoundingClientRect().height||0;
     const navHeight=nav?.getBoundingClientRect().height||0;
     document.documentElement.classList.add('menu-linked-jump');
     document.querySelectorAll('.menu-jump-target').forEach(node=>node.classList.remove('menu-jump-target'));
@@ -122,7 +130,7 @@ function renderMenu(menu) {
     const header=document.querySelector('#site-header');
     if(!bar||!header||!categorySections.length)return;
     const barRect=bar.getBoundingClientRect();
-    const headerBottom=header.getBoundingClientRect().bottom;
+    const headerBottom=window.matchMedia('(max-width:760px)').matches?0:header.getBoundingClientRect().bottom;
     if(barRect.top>headerBottom+2){setActiveCategory('');return;}
     const marker=Math.max(barRect.bottom+24,window.innerHeight*.46);
     let current=categorySections.find(section=>{
@@ -218,7 +226,7 @@ function initMenuDividerReveal(){
 
 function initScrollTextFade(){
   if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const selector='main :is(h1,h2,h3,h4,h5,h6,p,li,blockquote,figcaption,.eyebrow,.button,button,[role="button"]), #site-header :is(.main-nav a,.mobile-menu-link,.header-order), .menu-nav a, .site-footer :is(h3,p,a)';
+  const selector='main :is(h1,h2,h3,h4,h5,h6,p,li,blockquote,figcaption,.eyebrow,.button,button,[role="button"]), .menu-nav a, .site-footer :is(h3,p,a)';
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
     entry.target.classList.toggle('is-visible',entry.isIntersecting);
   }),{threshold:0.05,rootMargin:'0px 0px -8% 0px'});
@@ -253,6 +261,15 @@ function init(){
     const currentY=window.scrollY;
     if(!window.matchMedia('(max-width:760px)').matches||document.body.classList.contains('menu-open')){
       header.classList.remove('mobile-header-hidden');
+      header.inert=false;
+      directionStartY=currentY;
+      return;
+    }
+    if(PAGE==='menu'){
+      const hero=document.querySelector('main>.page-hero');
+      const pastHero=hero&&hero.getBoundingClientRect().bottom<=header.offsetHeight;
+      header.classList.toggle('mobile-header-hidden',Boolean(pastHero));
+      header.inert=Boolean(pastHero);
       directionStartY=currentY;
       return;
     }
@@ -268,6 +285,8 @@ function init(){
   };
   window.addEventListener('scroll',syncMobileHeaderDirection,{passive:true});
   window.addEventListener('resize',syncMobileHeaderDirection);
+  window.addEventListener('pageshow',syncMobileHeaderDirection);
+  syncMobileHeaderDirection();
   addStructuredData();applyConfig();
   if(PAGE==='home'||PAGE==='menu'){
     const menu=window.SSC_MENU;
