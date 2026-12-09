@@ -1,0 +1,1 @@
+window.SSC_CONFIG = {"instagramUrl":"https://www.instagram.com/spicysidechic/","instagramHandle":"@spicysidechic","location":"Manchester, UK","serviceDays":"Friday–Sunday","serviceHours":"1 PM – 9 PM","serviceHoursVerified":false,"serviceType":"Collection and delivery","whatsappUrl":null,"phoneNumber":null,"whatsappNumber":"447932016974"};
