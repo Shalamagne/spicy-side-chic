@@ -544,3 +544,21 @@
   box-shadow:4px 4px 0 #f32126!important;
   transform:translate(-1px,-1px);
 }
+
+/* Use the same centred, drawn close mark on desktop and touch browsers. */
+#ssc-basket-close{
+  position:relative;display:grid;place-items:center;appearance:none;
+  width:44px;height:44px;flex:0 0 44px;padding:0;font-size:0;
+}
+#ssc-basket-close::before,#ssc-basket-close::after{
+  content:"";position:absolute;left:50%;top:50%;width:16px;height:3px;
+  background:currentColor;transform:translate(-50%,-50%) rotate(45deg);
+}
+#ssc-basket-close::after{transform:translate(-50%,-50%) rotate(-45deg)}
+
+/* Keep the basket visible while fading, then remove it from interaction. */
+@media(max-width:760px){
+  #ssc-basket-fab.ssc-basket-fab{opacity:1;visibility:visible;transition:opacity .28s ease,visibility 0s linear,transform .16s ease}
+  #ssc-basket-fab.is-footer-hidden{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility 0s linear .28s,transform .16s ease}
+}
+@media(prefers-reduced-motion:reduce){.ssc-basket-fab,.ssc-basket-fab.is-footer-hidden{transition:none!important}}

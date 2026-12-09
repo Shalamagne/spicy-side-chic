@@ -2268,7 +2268,7 @@ body[data-page="contact"] .contact-event-title-row .contact-event-art img{
   .shell{width:min(calc(100% - 36px),600px);min-width:0}
   #favourites .section-heading-row .favourites-title{font-size:clamp(1.6rem,8.5vw,3.5rem);max-width:100%;min-width:0}
   #favourites .favourites-title span{padding-left:0}
-  #site-header{will-change:auto}
+  #site-header{will-change:auto;transition:transform .3s ease,visibility 0s linear}
   body.menu-open #site-header{transform:none!important;transition:none}
   #site-header .main-nav.is-open,
   #site-header.is-scrolled .main-nav.is-open{
@@ -2277,7 +2277,7 @@ body[data-page="contact"] .contact-event-title-row .contact-event-art img{
   }
   #site-header .main-nav a{opacity:1!important}
   #site-header .menu-toggle span{flex:none}
-  #site-header.mobile-header-hidden{pointer-events:none;visibility:hidden}
+  #site-header.mobile-header-hidden{pointer-events:none;visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s}
   body[data-page="menu"] .menu-nav-wrap{top:0!important}
   body[data-page="menu"] #menu-nav a[data-category]{white-space:normal}
   body[data-page="menu"] #menu-nav a[data-category="check-check"]{flex-direction:column;gap:0}
@@ -2285,12 +2285,14 @@ body[data-page="contact"] .contact-event-title-row .contact-event-art img{
   body[data-page="menu"] #menu-nav .category-mobile-break{display:initial}
   .site-footer{width:100%;padding:32px 0 24px!important}
   .site-footer>.shell{width:calc(100% - 36px);max-width:600px}
-  .site-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 18px!important}
-  .site-footer .footer-grid>.footer-column:nth-child(4){grid-column:1/-1!important;text-align:left!important}
-  .site-footer .footer-column h3{font-size:.75rem;padding:6px 8px;letter-spacing:.04em}
-  .site-footer .footer-column a,.site-footer .footer-column p{font-size:.85rem;line-height:1.5}
-  .site-footer .footer-bottom{font-size:.7rem;flex-wrap:wrap;gap:12px}
-  .ssc-basket-fab.is-footer-hidden{opacity:0;visibility:hidden;pointer-events:none}
+  .site-footer .footer-grid{grid-template-columns:minmax(0,.75fr) minmax(0,1fr) minmax(0,1.25fr)!important;gap:24px 6px!important}
+  .site-footer .footer-grid>.footer-column:nth-child(4){grid-column:auto!important;text-align:right!important}
+  .site-footer .footer-column h3{font-size:clamp(.54rem,1.9vw,.7rem);padding:5px 4px;letter-spacing:.03em;white-space:nowrap}
+  .site-footer .footer-column a,.site-footer .footer-column p{font-size:clamp(.6rem,2.65vw,.8rem);line-height:1.5;white-space:nowrap;overflow-wrap:normal}
+  .site-footer .instagram-link{gap:4px}
+  .site-footer .instagram-link svg{width:12px;height:12px;flex:none}
+  .site-footer .footer-bottom{font-size:clamp(.53rem,2vw,.7rem);flex-direction:row;flex-wrap:nowrap;gap:8px}
+  .site-footer .footer-bottom>*{white-space:nowrap;overflow-wrap:normal}
 }
 @media(max-width:360px){
   body[data-page="home"] .hero-title>.red{font-size:10vw}
@@ -2299,3 +2301,9 @@ body[data-page="contact"] .contact-event-title-row .contact-event-art img{
   body[data-page="story"] #story-manchester-title{font-size:10.5vw}
   body[data-page="contact"] .contact-event-title-row h2{font-size:9vw}
 }
+
+/* Centre the complete Favourites lockup and leave room beneath its lettering. */
+#favourites .section-heading-row .favourites-title{align-items:center;text-align:center;margin-inline:auto;max-width:100%}
+#favourites .favourites-title img{margin-inline:auto}
+#favourites .favourites-title span{width:100%;padding:0 0 24px;text-align:center}
+@media(prefers-reduced-motion:reduce){#site-header,#site-header.mobile-header-hidden{transition:none!important}}

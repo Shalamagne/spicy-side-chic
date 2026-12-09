@@ -266,10 +266,10 @@ function init(){
       return;
     }
     if(PAGE==='menu'){
-      const hero=document.querySelector('main>.page-hero');
-      const pastHero=hero&&hero.getBoundingClientRect().bottom<=header.offsetHeight;
-      header.classList.toggle('mobile-header-hidden',Boolean(pastHero));
-      header.inert=Boolean(pastHero);
+      const categories=document.querySelector('.menu-nav-wrap');
+      const reachedCategories=categories&&categories.getBoundingClientRect().top<=header.offsetHeight;
+      header.classList.toggle('mobile-header-hidden',Boolean(reachedCategories));
+      header.inert=Boolean(reachedCategories);
       directionStartY=currentY;
       return;
     }
